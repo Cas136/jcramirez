@@ -1,0 +1,460 @@
+/* ═══════════════════════════════════════════════
+   J&C RAMÍREZ — Estilos Personalizados
+   Bootstrap 5.3 + Bootstrap Icons 1.11
+═══════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --jc-azul:       #1a3c8f;
+  --jc-azul-dark:  #0f2460;
+  --jc-azul-light: #2a52c4;
+  --jc-rojo:       #c0392b;
+  --jc-rojo-dark:  #96281b;
+  --jc-amarillo:   #f39c12;
+  --jc-amarillo-l: #ffd166;
+  --jc-gris:       #f4f6fb;
+  --jc-borde:      #e2e6f0;
+  --jc-texto:      #2d3748;
+  --jc-muted:      #6b7280;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Nunito', sans-serif; background: var(--jc-gris); color: var(--jc-texto); }
+
+/* ── NAVBAR ─────────────────────────────────── */
+.jc-navbar {
+  background: var(--jc-azul-dark);
+  padding: .55rem 1.25rem;
+  box-shadow: 0 3px 18px rgba(0,0,0,.3);
+  position: sticky; top: 0; z-index: 1030;
+}
+.jc-navbar .navbar-brand {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 900; letter-spacing: .3px;
+  color: #fff; text-decoration: none;
+}
+.jc-navbar .navbar-brand img {
+  height: 52px; width: 52px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: transparent;
+  border: 2px solid var(--jc-amarillo);
+  padding: 1px;
+}
+.jc-navbar .navbar-brand span em {
+  color: var(--jc-amarillo); font-style: normal;
+}
+.jc-navbar .nav-link {
+  color: rgba(255,255,255,.82) !important;
+  font-weight: 700; font-size: .82rem;
+  text-transform: uppercase; letter-spacing: .2px;
+  padding: .45rem .9rem !important;
+  border-radius: 7px; transition: all .18s;
+}
+.jc-navbar .nav-link:hover,
+.jc-navbar .nav-link.active {
+  background: var(--jc-rojo); color: #fff !important;
+}
+.jc-navbar .btn-carrito {
+  background: var(--jc-amarillo) !important;
+  color: var(--jc-azul-dark) !important;
+  font-weight: 800; border-radius: 8px;
+  position: relative;
+}
+.jc-navbar .btn-carrito:hover {
+  background: #e08e0b !important; color: #fff !important;
+}
+.carrito-badge {
+  position: absolute; top: -6px; right: -6px;
+  background: var(--jc-rojo); color: #fff;
+  font-size: .62rem; width: 18px; height: 18px;
+  border-radius: 50%; display: flex;
+  align-items: center; justify-content: center; font-weight: 800;
+}
+
+/* Dropdown perfil — clic, no hover */
+.jc-navbar .dropdown-menu {
+  background: var(--jc-azul-dark);
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 10px;
+  box-shadow: 0 12px 36px rgba(0,0,0,.35);
+  min-width: 200px; padding: .4rem 0;
+}
+.jc-navbar .dropdown-item {
+  color: rgba(255,255,255,.82); font-weight: 600; font-size: .86rem;
+  padding: 9px 16px; display: flex; align-items: center; gap: 8px;
+}
+.jc-navbar .dropdown-item:hover {
+  background: rgba(255,255,255,.1); color: #fff;
+}
+.jc-navbar .dropdown-divider { border-color: rgba(255,255,255,.12); }
+.jc-navbar .dropdown-item.danger { color: #fca5a5; }
+.jc-navbar .dropdown-item.danger:hover { background: rgba(239,68,68,.15); }
+
+.jc-avatar {
+  width: 30px; height: 30px; background: var(--jc-amarillo);
+  color: var(--jc-azul-dark); border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: .85rem; flex-shrink: 0;
+}
+
+/* ── HERO ─────────────────────────────────────── */
+.jc-hero {
+  background: linear-gradient(130deg, var(--jc-azul-dark) 0%, var(--jc-azul) 55%, var(--jc-azul-light) 100%);
+  min-height: 540px; position: relative; overflow: hidden; display: flex; align-items: center;
+}
+.jc-hero .pattern {
+  position: absolute; inset: 0; opacity: .045;
+  background-image: repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 50%);
+  background-size: 18px 18px;
+}
+.jc-hero-title {
+  font-family: 'Bebas Neue', cursive;
+  font-size: clamp(3rem, 6vw, 5.2rem);
+  line-height: 1;
+  color: #fff;
+  letter-spacing: .2px;
+  text-transform: uppercase;
+}
+.jc-hero-title .accent {
+  color: var(--jc-amarillo);
+  display: block;
+  margin-top: .18rem;
+}
+.jc-hero-sub {
+  color: rgba(255,255,255,.92);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 620px;
+}
+.jc-hero-logo {
+  width: clamp(220px, 30vw, 340px);
+  filter: drop-shadow(0 20px 48px rgba(0,0,0,.45));
+  animation: flotar 3.2s ease-in-out infinite;
+}
+@keyframes flotar { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+
+/* ── PAGE HERO (páginas internas) ─────────────── */
+.jc-page-hero {
+  background: linear-gradient(130deg, var(--jc-azul-dark), var(--jc-azul));
+  padding: 2.8rem 1.5rem; text-align: center; color: #fff;
+}
+.jc-page-hero h1 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: clamp(2rem, 5vw, 3rem); letter-spacing: 2px; margin-bottom: .3rem;
+}
+.jc-page-hero h1 .accent { color: var(--jc-amarillo); }
+.jc-page-hero p { color: rgba(255,255,255,.68); font-size: .95rem; }
+
+/* ── BOTONES ─────────────────────────────────── */
+.btn-jc        { font-weight: 700; border-radius: 9px; padding: .65rem 1.5rem; transition: all .2s; font-size: .9rem; }
+.btn-jc-red    { background: var(--jc-rojo);    color: #fff; border: none; }
+.btn-jc-red:hover    { background: var(--jc-rojo-dark); color: #fff; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(192,57,43,.35); }
+.btn-jc-blue   { background: var(--jc-azul);   color: #fff; border: none; }
+.btn-jc-blue:hover   { background: var(--jc-azul-dark); color: #fff; transform: translateY(-1px); }
+.btn-jc-ghost  { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.4); }
+.btn-jc-ghost:hover  { border-color: var(--jc-amarillo); color: var(--jc-amarillo); }
+.btn-jc-yellow { background: var(--jc-amarillo); color: var(--jc-azul-dark); border: none; font-weight: 800; }
+.btn-jc-yellow:hover { background: #e08e0b; color: var(--jc-azul-dark); transform: translateY(-1px); }
+
+/* ── CARD GENERAL ────────────────────────────── */
+.jc-card {
+  background: #fff; border: 1px solid var(--jc-borde);
+  border-radius: 14px; box-shadow: 0 2px 16px rgba(26,60,143,.07);
+  transition: transform .2s, box-shadow .2s;
+}
+.jc-card:hover { transform: translateY(-4px); box-shadow: 0 10px 32px rgba(26,60,143,.13); }
+
+/* ── INFO CARDS ──────────────────────────────── */
+.jc-info-card {
+  background: #fff; border: 1px solid var(--jc-borde);
+  border-radius: 14px; padding: 1.75rem; text-align: center;
+  transition: transform .2s, box-shadow .2s;
+}
+.jc-info-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,.09); }
+.jc-icon-circle {
+  width: 64px; height: 64px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.55rem; margin: 0 auto .9rem;
+}
+
+/* ── STAT CARDS ──────────────────────────────── */
+.jc-stat-card {
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14);
+  border-radius: 12px; padding: 1.5rem; text-align: center;
+}
+.jc-stat-num { font-family: 'Bebas Neue', cursive; font-size: 2.8rem; color: var(--jc-amarillo); line-height: 1; }
+.jc-stat-lbl { font-size: .75rem; color: rgba(255,255,255,.6); text-transform: uppercase; letter-spacing: 1px; margin-top: .3rem; }
+
+/* ── PRODUCTO CARD ───────────────────────────── */
+.jc-prod-card {
+  background: #fff; border: 1px solid var(--jc-borde); border-radius: 14px;
+  overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  transition: all .25s; height: 100%; display: flex; flex-direction: column;
+}
+.jc-prod-card:hover { transform: translateY(-5px); box-shadow: 0 14px 36px rgba(26,60,143,.15); }
+.jc-prod-img {
+  height: 190px; background: linear-gradient(135deg,#eef1f8,#dde3f0);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; position: relative;
+}
+.jc-prod-img img { width: 100%; height: 100%; object-fit: cover; }
+.jc-prod-body { padding: 1.1rem; flex: 1; display: flex; flex-direction: column; }
+.jc-prod-name { font-weight: 800; font-size: .95rem; color: var(--jc-azul-dark); margin-bottom: .3rem; }
+.jc-prod-desc { font-size: .82rem; color: var(--jc-muted); line-height: 1.55; flex: 1; margin-bottom: .8rem; }
+
+/* ── PRECIO BADGES ───────────────────────────── */
+.badge-cod   { background: var(--jc-azul); color: #fff; font-size: .65rem; padding: 3px 9px; border-radius: 20px; font-weight: 800; letter-spacing: .3px; }
+.badge-det   { background: #e8f0fe; color: var(--jc-azul); font-size: .72rem; font-weight: 800; padding: 3px 9px; border-radius: 20px; }
+.badge-may   { background: #fdecea; color: var(--jc-rojo); font-size: .72rem; font-weight: 800; padding: 3px 9px; border-radius: 20px; }
+
+/* ── STOCK BAR ───────────────────────────────── */
+.jc-stock-bar { height: 6px; background: #e5e7eb; border-radius: 3px; overflow: hidden; margin-bottom: 3px; }
+.jc-stock-fill { height: 100%; border-radius: 3px; transition: width .4s; }
+.jc-stock-txt { font-size: .7rem; font-weight: 800; }
+
+/* ── CARRITO SIDEBAR ─────────────────────────── */
+.jc-offcanvas .offcanvas-header { background: var(--jc-azul-dark); color: #fff; padding: 1.1rem 1.25rem; }
+.jc-offcanvas .offcanvas-title  { font-family: 'Bebas Neue', cursive; font-size: 1.25rem; letter-spacing: 1px; }
+.jc-cart-item { border: 1px solid var(--jc-borde); border-radius: 10px; padding: .85rem; margin-bottom: .6rem; background: #fff; }
+.jc-qty-btn {
+  width: 27px; height: 27px; border: none;
+  background: var(--jc-azul); color: #fff;
+  border-radius: 50%; font-size: 1rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; font-weight: 900;
+}
+.jc-cart-total-label { font-family: 'Bebas Neue', cursive; font-size: 1.3rem; color: var(--jc-azul-dark); letter-spacing: 1px; }
+.jc-cart-total-amount { font-family: 'Bebas Neue', cursive; font-size: 1.6rem; color: var(--jc-rojo); }
+
+/* ── TICKET ──────────────────────────────────── */
+.jc-ticket { max-width: 650px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 32px rgba(0,0,0,.12); }
+.jc-ticket-head { background: var(--jc-azul-dark); color: #fff; padding: 1.8rem 2rem; text-align: center; }
+.jc-ticket-num { font-family: 'Bebas Neue', cursive; font-size: 1.25rem; color: var(--jc-amarillo); margin-top: .5rem; letter-spacing: 2px; }
+.jc-ticket-body { padding: 1.75rem; }
+.jc-ticket-total { background: var(--jc-azul-dark); color: #fff; padding: 1.25rem 1.75rem; display: flex; justify-content: space-between; align-items: center; }
+
+/* ── ADMIN SIDEBAR ───────────────────────────── */
+.jc-admin-sidebar {
+  width: 252px; background: var(--jc-azul-dark);
+  min-height: 100vh; flex-shrink: 0;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+}
+.jc-admin-sidebar .brand { padding: 1.2rem 1.4rem; border-bottom: 1px solid rgba(255,255,255,.1); display: flex; align-items: center; gap: 10px; }
+.jc-admin-sidebar .brand img { width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--jc-amarillo); object-fit: contain; background: transparent; }
+.jc-admin-sidebar .brand-name { font-family: 'Bebas Neue', cursive; font-size: 1.1rem; color: var(--jc-amarillo); letter-spacing: 1.5px; }
+.jc-admin-sidebar .brand-sub { font-size: .68rem; color: rgba(255,255,255,.4); text-transform: uppercase; letter-spacing: 1px; }
+.jc-admin-nav-sec { font-size: .65rem; color: rgba(255,255,255,.38); letter-spacing: 2px; text-transform: uppercase; padding: .7rem 1.4rem .2rem; }
+.jc-admin-nav a { display: flex; align-items: center; gap: 9px; padding: 9px 1.4rem; color: rgba(255,255,255,.72); text-decoration: none; font-size: .86rem; font-weight: 600; border-left: 3px solid transparent; transition: all .15s; }
+.jc-admin-nav a:hover, .jc-admin-nav a.active { background: rgba(255,255,255,.08); color: #fff; border-left-color: var(--jc-amarillo); }
+.jc-admin-content { flex: 1; overflow-x: auto; }
+.jc-admin-topbar { background: #fff; padding: .85rem 1.75rem; border-bottom: 1px solid var(--jc-borde); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; }
+.jc-admin-main { padding: 1.75rem; }
+.jc-admin-title { font-family: 'Bebas Neue', cursive; font-size: 1.5rem; color: var(--jc-azul-dark); letter-spacing: 1.5px; }
+
+/* ── TABLA ───────────────────────────────────── */
+.jc-table { width: 100%; border-collapse: collapse; background: #fff; }
+.jc-table thead th { background: var(--jc-azul-dark); color: #fff; font-size: .76rem; text-transform: uppercase; letter-spacing: .5px; padding: 11px 14px; border: none; font-weight: 700; }
+.jc-table tbody td { padding: 10px 14px; font-size: .87rem; border-bottom: 1px solid var(--jc-borde); vertical-align: middle; }
+.jc-table tbody tr:hover { background: #f8faff; }
+
+/* ── BADGES ESTADO ───────────────────────────── */
+.est-pendiente  { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.est-confirmado { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+.est-entregado  { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+.est-cancelado  { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+/* ── FORMS ───────────────────────────────────── */
+.jc-label { display: block; font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: var(--jc-azul-dark); margin-bottom: .35rem; }
+.jc-input { width: 100%; padding: .62rem .9rem; border: 2px solid var(--jc-borde); border-radius: 9px; font-family: 'Nunito', sans-serif; font-size: .93rem; transition: border-color .2s, box-shadow .2s; background: #fff; color: var(--jc-texto); }
+.jc-input:focus { outline: none; border-color: var(--jc-azul-light); box-shadow: 0 0 0 3px rgba(42,82,196,.12); }
+textarea.jc-input { resize: vertical; min-height: 90px; }
+
+/* ── ALERTS ──────────────────────────────────── */
+.jc-alert      { padding: .9rem 1.1rem; border-radius: 9px; margin-bottom: .9rem; font-size: .88rem; font-weight: 600; display: flex; align-items: flex-start; gap: .6rem; }
+.jc-alert-err  { background: #fef2f2; border-left: 4px solid var(--jc-rojo); color: #991b1b; }
+.jc-alert-ok   { background: #f0fdf4; border-left: 4px solid #22c55e; color: #166534; }
+.jc-alert-info { background: #eff6ff; border-left: 4px solid var(--jc-azul); color: #1e40af; }
+.jc-alert-warn { background: #fffbeb; border-left: 4px solid var(--jc-amarillo); color: #92400e; }
+
+/* ── AUTH ────────────────────────────────────── */
+.jc-auth-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--jc-azul-dark), var(--jc-azul)); padding: 2rem; }
+.jc-auth-card { background: #fff; border-radius: 18px; padding: 2.5rem; width: 100%; max-width: 460px; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+.jc-auth-logo { text-align: center; margin-bottom: 1.5rem; }
+.jc-auth-logo img { width: 88px; height: 88px; border-radius: 50%; border: 3px solid var(--jc-azul); object-fit: contain; background: #000; padding: 3px; }
+
+/* ── MAPA ────────────────────────────────────── */
+#mapa-osm { height: 340px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,.1); }
+.jc-gmaps-embed { border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,.1); }
+
+/* ── FOOTER ──────────────────────────────────── */
+.jc-footer { background: #0a1a4a; color: rgba(255,255,255,.68); padding: 3rem 0 1.5rem; }
+.jc-footer .f-brand { display: flex; align-items: center; gap: 10px; margin-bottom: .9rem; }
+.jc-footer .f-brand img { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--jc-amarillo); object-fit: contain; background: #000; padding: 2px; }
+.jc-footer .f-brand-name { font-family: 'Bebas Neue', cursive; font-size: 1.2rem; color: #fff; letter-spacing: 1.5px; }
+.jc-footer .f-title { font-size: .8rem; font-weight: 800; color: #fff; text-transform: uppercase; letter-spacing: 1px; margin-bottom: .85rem; }
+.jc-footer ul { list-style: none; padding: 0; }
+.jc-footer ul li { margin-bottom: .45rem; font-size: .86rem; }
+.jc-footer ul a { color: rgba(255,255,255,.6); text-decoration: none; transition: color .2s; }
+.jc-footer ul a:hover { color: var(--jc-amarillo); }
+.jc-footer .f-bottom { border-top: 1px solid rgba(255,255,255,.1); padding-top: 1.25rem; margin-top: 2rem; text-align: center; font-size: .8rem; color: rgba(255,255,255,.35); }
+
+/* ── MISC ────────────────────────────────────── */
+.section-title { font-family: 'Bebas Neue', cursive; font-size: clamp(1.9rem,4vw,2.6rem); letter-spacing: 1.5px; color: var(--jc-azul-dark); }
+.section-title .red { color: var(--jc-rojo); }
+.jc-divider { height: 4px; width: 52px; border-radius: 2px; background: var(--jc-rojo); margin: .6rem 0 1.25rem; }
+.jc-contact-icon-box { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+@media print { .no-print { display: none !important; } body { background: #fff; } }
+@media (max-width:768px) {
+  .jc-hero-logo { max-width: 220px; }
+  .jc-admin-sidebar { width: 100%; height: auto; position: static; }
+}
+
+/* ── AUTH (ajustes mejorados) ───────────────────── */
+.jc-auth-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--jc-azul-dark) 0%, var(--jc-azul) 55%, var(--jc-azul-light) 100%);
+  position: relative;
+  overflow: hidden;
+}
+.jc-auth-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: .04;
+  background-image: repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 50%);
+  background-size: 18px 18px;
+}
+.jc-auth-wrap .container { position: relative; z-index: 1; }
+.jc-auth-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 2.5rem 2.25rem;
+  width: 100%;
+  box-shadow: 0 24px 64px rgba(0,0,0,.28);
+}
+.jc-auth-logo {
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+.jc-auth-logo img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 3px solid var(--jc-amarillo);
+  object-fit: contain;
+  background: #000;
+  padding: 4px;
+  box-shadow: 0 8px 24px rgba(26,60,143,.25);
+}
+
+/* ── INPUT GROUP mejorado ───────────────────────── */
+.input-group .input-group-text {
+  border-radius: 9px 0 0 9px;
+}
+.input-group .jc-input {
+  border-left: none;
+}
+.input-group .jc-input:focus {
+  border-color: var(--jc-azul-light);
+  box-shadow: 0 0 0 3px rgba(42,82,196,.12);
+}
+
+/* ── PAGE HERO ajuste ───────────────────────────── */
+.jc-page-hero {
+  background: linear-gradient(130deg, var(--jc-azul-dark), var(--jc-azul));
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+  color: #fff;
+}
+.jc-page-hero h1 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: 2px;
+  margin-bottom: .4rem;
+}
+.jc-page-hero .accent { color: var(--jc-amarillo); }
+.jc-page-hero p { color: rgba(255,255,255,.72); font-size: .95rem; }
+.jc-page-hero .jc-input {
+  background: rgba(255,255,255,.12);
+  border-color: rgba(255,255,255,.3);
+  color: #fff;
+}
+.jc-page-hero .jc-input::placeholder { color: rgba(255,255,255,.6); }
+.jc-page-hero .jc-input:focus {
+  background: rgba(255,255,255,.2);
+  border-color: var(--jc-amarillo);
+  box-shadow: 0 0 0 3px rgba(243,156,18,.25);
+}
+
+/* ═══════════════════════════════════════════════
+   MEJORAS GENERALES DE DISEÑO v3
+═══════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+/* Navbar mejorado */
+.jc-navbar .nav-link {
+  font-family: 'Nunito', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: .88rem !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  padding: .5rem 1rem !important;
+  border-radius: 8px;
+  transition: all .18s;
+}
+.jc-navbar .navbar-brand span {
+  font-family: 'Montserrat', sans-serif !important;
+  font-weight: 900 !important;
+  letter-spacing: .5px !important;
+  font-size: 1.25rem;
+}
+.jc-navbar .navbar-brand span em {
+  font-style: normal;
+  color: var(--jc-amarillo);
+}
+/* Admin title sin Bebas */
+.jc-admin-title {
+  font-family: 'Montserrat', sans-serif !important;
+  font-weight: 900 !important;
+  font-size: 1.1rem !important;
+  color: var(--jc-azul-dark) !important;
+  letter-spacing: .3px !important;
+}
+
+/* ── RESERVACIONES CLIENTE ─────────────────── */
+.res-cl-card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 6px 28px rgba(15,36,96,.11);
+  overflow: hidden;
+  border: 1px solid var(--jc-borde);
+  transition: transform .2s, box-shadow .2s;
+}
+.res-cl-card:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(15,36,96,.16); }
+.res-cl-head { padding: 1rem 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.res-cl-head.pendiente  { background: linear-gradient(120deg,#92400e,#d97706); }
+.res-cl-head.confirmada { background: linear-gradient(120deg,#065f46,#059669); }
+.res-cl-head.completada { background: linear-gradient(120deg,#1e3a8a,#2563eb); }
+.res-cl-head.cancelada  { background: linear-gradient(120deg,#7f1d1d,#dc2626); }
+.res-cl-num { font-family:'Montserrat',sans-serif; font-weight:900; font-size:.95rem; color:#fff; }
+.res-cl-date { display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.2);border-radius:20px;padding:4px 12px;color:#fff;font-size:.8rem;font-weight:700; }
+.res-cl-body { padding: 1.1rem 1.25rem; display: grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap: .85rem; }
+.res-cl-field label { font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#9ca3af;display:block;margin-bottom:3px; }
+.res-cl-field span { font-size:.88rem;font-weight:700;color:var(--jc-azul-dark); }
+.res-cl-footer { padding: .75rem 1.25rem; background: var(--jc-gris); border-top: 1px solid var(--jc-borde); font-size: .8rem; color: var(--jc-muted); }
+
+/* Estado pills para reservas cliente */
+.res-pill { display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:3px 12px;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.3px; }
+.res-pill.pendiente  { background:#fef3c7;color:#92400e;border:1px solid #fcd34d; }
+.res-pill.confirmada { background:#d1fae5;color:#065f46;border:1px solid #6ee7b7; }
+.res-pill.completada { background:#dbeafe;color:#1e40af;border:1px solid #93c5fd; }
+.res-pill.cancelada  { background:#fee2e2;color:#991b1b;border:1px solid #fca5a5; }
+
+/* qty-btn alias */
+.qty-btn { width:27px;height:27px;border:none;background:var(--jc-azul);color:#fff;border-radius:50%;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:900; }
+
